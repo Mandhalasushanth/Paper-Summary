@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PaperSummary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1e293b;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 30px;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      align-items: center;
+      position: relative;
+    }
+
+    .main-nav a,
+    .dropbtn {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      transition: color 0.3s;
+      padding: 10px 0;
+    }
+
+    .main-nav a:hover,
+    .dropbtn:hover {
+      color: #38bdf8;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: #1e293b;
+      top: 100%;
+      left: 0;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+      min-width: 150px;
+      flex-direction: column;
+    }
+
+    .dropdown-menu a {
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.3s;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #334155;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .search-container {
+      background: white;
+      border-radius: 10px;
+      padding: 5px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-container input {
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: transparent;
+      color: #1e293b;
+    }
+
+    .search-icon {
+      font-size: 18px;
+      color: #0f172a;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .gmail-icon {
+      width: 45px;
+      height: 45px;
+      background-color: #334155;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .gmail-dropdown {
+      position: absolute;
+      top: 80px;
+      right: 20px;
+      width: 250px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+      z-index: 1001;
+    }
+
+    .gmail-dropdown a {
+      text-decoration: none;
+      color: #1e293b;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .gmail-dropdown a:hover {
+      background-color: #f1f5f9;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      position: absolute;
+      top: 80px;
+      right: 100px;
+      z-index: 999;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      background-color: #0ea5e9;
+      color: white;
+    }
+
+    .btn-login:hover {
+      background-color: #0284c7;
+    }
+
+    .btn-signup {
+      background-color: #10b981;
+      color: white;
+    }
+
+    .btn-signup:hover {
+      background-color: #059669;
+    }
+
+    .description-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background-color: #77ace1;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .description-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .description-text h1 {
+      font-size: 36px;
+      color: #1e293b;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .description-text p {
+      font-size: 18px;
+      color: #334155;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .description-image {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .description-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="Papersumm.png" alt="PaperSummary Logo" class="logo" />
+      <div class="title">PaperSummary</div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="Homee.html">Home</a>
+      <a href="features.html">Features</a>
+
+      <div class="dropdown">
+        <a href="#" class="dropbtn">Education</a>
+        <div class="dropdown-menu">
+          <a href="student.html">Student</a>
+          <a href="institution.html">Institution</a>
+        </div>
+      </div>
+
+      <a href="tools.html">Tools</a>
+    </nav>
+
+    <div class="nav-actions">
+      <form id="scholarSearchForm" class="search-container">
+        <input type="text" id="scholarQuery" placeholder="Search research paper..." required />
+        <button type="submit" class="search-icon">🔍</button>
+      </form>
+      
+      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      <a href="login.html"><button class="btn btn-login">Login</button></a>
+      <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a>
+    </div>
+  </header>
+
+  <!-- Sidebar Dropdown -->
+  <div class="nav-links" id="navLinks">
+    <a href="contact.html">Contact</a>
+    <a href="settings.html">Settings</a>
+    <a href="help.html">Help</a>
+  </div>
+
+  <!-- Description -->
+  <section class="description-section">
+    <div class="description-text">
+      <h1>Welcome to PaperSummary</h1>
+      <p>
+        PaperSummary helps you quickly understand lengthy research papers and academic PDFs.
+        Upload your file and receive a concise summary powered by intelligent algorithms — designed to save your time and boost your productivity.
+      </p>
+    </div>
+    <div class="description-image">
+      <img src="https://www.thoughttrace.com/wp-content/uploads/2021/04/document-digitization-scaled.jpg" alt="PaperSummary Illustration" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <a href="about.html">About Us</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms</a> |
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top: 15px;">&copy; 2025 PaperSummary. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+
+    function toggleGmailDropdown() {
+      const dropdown = document.getElementById("gmailDropdown");
+      dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    window.addEventListener("click", function (e) {
+      const gmailIcon = document.querySelector('.gmail-icon');
+      const dropdown = document.getElementById("gmailDropdown");
+      if (!gmailIcon?.contains(e.target) && !dropdown?.contains(e.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Google Scholar Search Functionality
+    document.getElementById("scholarSearchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const query = document.getElementById("scholarQuery").value.trim();
+      if (query !== "") {
+        const scholarUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent(query)}`;
+        window.open(scholarUrl, "_blank");
+      }
+    });
+  </script>
+
+</body>
+</html>

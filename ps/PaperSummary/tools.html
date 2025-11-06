@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tools - PaperSummary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+    }
+
+    header {
+      background-color: #1e293b;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .main-content {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-content h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      color: #1e293b;
+    }
+
+    .tool-card {
+      border: 1px solid #cbd5e1;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      transition: transform 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tool-card h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .tool-card p {
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .tool-card a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background-color: #2563eb;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .tool-card a:hover {
+      background-color: #1d4ed8;
+    }
+
+    footer {
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="Papersumm.png" alt="PaperSummary Logo" class="logo" />
+      <div class="title">PaperSummary</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="education.html">Education</a>
+      <a href="tools.html">Tools</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <section class="main-content">
+    <h1>PaperSummary Tools</h1>
+    
+    <div class="tool-card">
+      <h2>🔍 Search Research Papers</h2>
+      <a href="https://scholar.google.com/scholar">Try To Search Paper</a>
+    </div>
+
+    <div class="tool-card">
+      <h2>📝 Metadata Extractor Tool</h2>
+      <p>
+        Automatically extracts the metadata of lengthy research papers, helping users quickly understand.
+      </p>
+      <a href="#">Try Extract Metadata</a>
+    </div>
+
+    <div class="tool-card">
+      <h2>📚 Summarization Tool</h2>
+      <p>
+        The Research Paper Summarization Tool is designed to automatically generate concise and coherent summaries of academic papers.
+      </p>
+      <a href="#">Try Summarizing Research Paper</a>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <a href="about.html">About Us</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms</a> |
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top: 15px;">&copy; 2025 PaperSummary. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
